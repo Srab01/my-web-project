@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bookup</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+
+
+<header class="header">
+<div class="header-1">
+    <a href="#" class="logo"><i class="fas fa-book"></i>Bookup</a>
+    <form action="" class="search-form">
+        <input type="search" name="" placeholder="Search here..." id="search-box">
+        <label for="search-box" class="fas fa-search"></label>
+    </form>
+    <div class="icons">
+        <div id="search-btn" class="fas fa-search"></div>
+        <a href="#" id="wishlist-btn" class="fas fa-heart">
+            <span class="icon-count" id="wishlist-count">0</span>
+        </a>
+        <a href="#" id="cart-btn" class="fas fa-shopping-cart">
+            <span class="icon-count" id="cart-count">0</span>
+        </a>
+        <div id="login-btn" class="fas fa-user"></div>
+    </div>
+    <div class="user-info" id="user-info">
+        <span id="user-email"></span>
+        <button class="btn logout-btn" id="logout-btn" type="button">logout</button>
+    </div>
+</div>
+
+<div class="header-2">
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#featured">Featured</a>
+        <a href="#arrivals">Arrivals</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">contact</a>
+    </nav>
+</div>
+
+<div class="login-form-container">
+    <div id="close-login-form" class="fas fa-xmark"></div>
+    <form id="auth-form" action="#" method="post">
+        <h3 id="auth-title">sign in</h3>
+        <span>email</span>
+        <input type="email" name="email" class="box" placeholder="enter your email" required>
+        <span>password</span>
+        <input type="password" name="password" class="box" placeholder="enter your password" required>
+        <input type="hidden" name="mode" id="auth-mode" value="login">
+        <p class="form-message" id="auth-message"></p>
+        <div class="check-box">
+            <input type="checkbox" name="remember" id="remember-me">
+            <label for="remember-me">remember me</label>
+        </div>
+        <input type="submit" value="sign in" class="btn" id="auth-submit">
+        <p class="form-toggle-text">
+            don't have an account? <a href="#" id="toggle-auth">create one</a>
+        </p>
+    </form>
+
+<!--home section begins-->
+    </div>
+</header>
+
+<div class="panel-overlay" id="panel-overlay"></div>
+
+<div class="panel cart-panel" id="cart-panel">
+    <div class="panel-header">
+        <h2>Shopping Cart</h2>
+        <button class="panel-close" data-close="cart">×</button>
+    </div>
+    <div class="panel-body">
+        <div class="cart-items"></div>
+        <div class="empty-state cart-empty">Your cart is empty.</div>
+    </div>
+    <div class="panel-footer">
+        <div class="cart-summary">
+            <span>Total:</span>
+            <span class="cart-total">$0.00</span>
+        </div>
+        <div class="panel-actions">
+            <button class="btn clear-cart">clear cart</button>
+            <button class="btn checkout-cart">checkout</button>
+        </div>
+    </div>
+</div>
+
+<div class="panel wishlist-panel" id="wishlist-panel">
+    <div class="panel-header">
+        <h2>Wishlist</h2>
+        <button class="panel-close" data-close="wishlist">×</button>
+    </div>
+    <div class="panel-body">
+        <div class="wishlist-items"></div>
+        <div class="empty-state wishlist-empty">Your wishlist is empty.</div>
+    </div>
+    <div class="panel-footer">
+        <button class="btn clear-wishlist">clear wishlist</button>
+    </div>
+</div>
+
+  <section class="home"  id="home">
+    <div class="row">
+    <div class="content">
+        <h3>read your favourite books</h3>
+        <p>From timeless classics to the latest bestsellers, we have a story for every kind of reader. Start your next great adventure right here.</p>
+        <a href="#" class="btn">shop now</a>
+    </div>
+
+    <div class="swiper book-slider">
+        <div class="swiper-wrapper">
+                <a href="#" class="swiper-slide"> <img src="images/book-1.png" alt=""> </a>
+                <a href="#" class="swiper-slide"> <img src="images/book-2.png" alt=""> </a>
+                <a href="#" class="swiper-slide"> <img src="images/book-3.png" alt=""> </a>
+                <a href="#" class="swiper-slide"> <img src="images/book-4.png" alt=""> </a> 
+                <a href="#" class="swiper-slide"> <img src="images/book-5.png" alt=""> </a>
+                <a href="#" class="swiper-slide"> <img src="images/book-6.png" alt=""> </a>
+        </div>
+         <img src="images/stand.png" alt="" class="stand">
+     </div>
+  </section>
+<!--home section ends-->
+
+
+<!--ico section begins-->
+
+<section class="icons-container">
+    <div class="icons">
+        <i class="fas fa-plane"></i>
+        <div class="content">
+            <h3>free shipping</h3>
+            <p>on all orders</p>
+        </div>
+    </div>
+
+    <div class="icons">
+        <i class="fas fa-lock"></i>
+        <div class="content">
+            <h3>secure payment</h3>
+            <p>100 secure payment</p>
+        </div>
+    </div>
+
+    <div class="icons">
+        <i class="fas fa-redo"></i>
+        <div class="content">  
+            <h3>easy returns</h3>
+            <p>10 days returns</p>          
+        </div>
+    </div>
+    
+    <div class="icons">
+        <i class="fas fa-headset"></i>
+        <div class="content">
+            <h3>24/7 support</h3>
+            <p>call us anytime</p>
+        </div>
+    </div>
+</section>
+
+<!--ico section ends -->
+
+        <!--  featured section  -->
+
+        <section class="featured" id="featured">
+            <h1 class="heading"> <span>featured books</span> </h1>
+            <div class="swiper featured-slider">
+                <div class="swiper-wrapper">
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-1.png" alt="The Great Gatsby">
+                        </div>
+                        <div class="content">
+                            <h3>the great gatsby</h3>
+                            <div class="price"> $15.99 <span>$20.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-2.png" alt="To Kill a Mockingbird">
+                        </div>
+                        <div class="content">
+                            <h3>to kill a mockingbird</h3>
+                            <div class="price"> $12.99 <span>$18.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-3.png" alt="1984">
+                        </div>
+                        <div class="content">
+                            <h3>1984</h3>
+                            <div class="price"> $14.99 <span>$19.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-4.png" alt="The Catcher in the Rye">
+                        </div>
+                        <div class="content">
+                            <h3>the catcher in the rye</h3>
+                            <div class="price"> $13.99 <span>$17.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-5.png" alt="The Hobbit">
+                        </div>
+                        <div class="content">
+                            <h3>the hobbit</h3>
+                            <div class="price"> $16.99 <span>$21.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-6.png" alt="Pride and Prejudice">
+                        </div>
+                        <div class="content">
+                            <h3>pride and prejudice</h3>
+                            <div class="price"> $11.99 <span>$16.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-7.png" alt="The Lord of the Rings">
+                        </div>
+                        <div class="content">
+                            <h3>the lord of the rings</h3>
+                            <div class="price"> $18.99 <span>$25.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-8.png" alt="The Alchemist">
+                        </div>
+                        <div class="content">
+                            <h3>the alchemist</h3>
+                            <div class="price"> $13.99 <span>$19.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-9.png" alt="The Little Prince">
+                        </div>
+                        <div class="content">
+                            <h3>the little prince</h3>
+                            <div class="price"> $10.99 <span>$15.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                    <div class="box swiper-slide">
+                        <div class="icons">
+                            <a href="#" class="fas fa-heart"></a>
+                            <a href="#" class="fas fa-eye"></a>
+                            <a href="#" class="fas fa-shopping-cart"></a>
+                        </div>
+                        <div class="image">
+                            <img src="images/book-10.png" alt="The Chronicles of Narnia">
+                        </div>
+                        <div class="content">
+                            <h3>the chronicles of narnia</h3>
+                            <div class="price"> $17.99 <span>$23.99</span> </div>
+                            <a href="#" class="btn">add to cart</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+
+<section class="newsletter">
+   <form action="">
+    <h3>subscribe for latest updates</h3>
+    <input type="email" name="" placeholder="enter your email" id="" class="box">
+    <input type="submit" value="subscribe" class="btn">
+   </form>
+</section>
+   
+
+
+<!--arivel section begin-->
+
+
+<section class="arrivals" id="arrivals">
+
+    <h1 class="heading"> <span>new arrivals</span> </h1>
+
+    <div class="swiper arrivals-slider">
+
+        <div class="swiper-wrapper">
+
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-1.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-2.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-3.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-4.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-5.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-6.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-7.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-8.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-9.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+            <a href="#" class="swiper-slide box">
+
+        <div class="image">
+
+            <img src="images/book-10.png" alt="">
+        </div>
+        <div class="content">
+            <h3>the great gatsby</h3>
+            <div class="price"> $15.99 <span>$20.99</span> </div>
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+
+        </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!--arrival section end-->
+
+<!--deals section begin-->
+<section class="deal">
+
+    <div class="content">
+        <h3>deal of the day</h3>
+        <h1>upto 50% off</h1>
+        <p>Don't miss out on our exclusive deal of the day! For a limited time, enjoy 50% off on our bestselling book, "The Great Gatsby." Immerse yourself in the timeless classic that has captivated readers for generations. Whether you're a long-time fan or new to the world of literature, this is the perfect opportunity to add this iconic novel to your collection. Hurry, this offer won't last long!</p>
+        <a href="#" class="btn">shop now</a>
+    </div>
+    <div class="image">
+        <img src="images/deal.png" alt="">
+    </div>
+</section>
+<!--/deals section end-->
+
+
+<!--reviews section begin-->
+
+<section class="reviews" id="reviews">
+    <h1 class="heading"> <span>client's reviews</span> </h1>
+    <div class="reviews-slider">
+        <div class="wrap">
+            <div class="box">
+                <img src="images/pic-1.png" alt="">
+                <h3>john deo</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, eaque.</p>
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+
+            <div class="box">
+                <img src="images/pic-2.png" alt="">
+                <h3>john deo</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, eaque.</p>
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+
+            <div class="box">
+                <img src="images/pic-3.png" alt="">
+                <h3>john deo</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, eaque.</p>
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+
+            <div class="box">
+                <img src="images/pic-4.png" alt="">
+                <h3>john deo</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, eaque.</p>
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h1 class="heading"> <span>contact us</span> </h1>
+    <div class="contact-container">
+        <div class="contact-info">
+            <div class="box">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>address</h3>
+                <p>123 Book Street, Library City, 45678</p>
+            </div>
+            <div class="box">
+                <i class="fas fa-envelope"></i>
+                <h3>email</h3>
+                <p>support@bookup.com</p>
+            </div>
+            <div class="box">
+                <i class="fas fa-phone"></i>
+                <h3>phone</h3>
+                <p>+1 234 567 890</p>
+            </div>
+        </div>
+        <form action="" class="contact-form">
+            <input type="text" placeholder="your name" class="box" required>
+            <input type="email" placeholder="your email" class="box" required>
+            <input type="text" placeholder="subject" class="box" required>
+            <textarea placeholder="your message" class="box" rows="5" required></textarea>
+            <input type="submit" value="send message" class="btn">
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <a href="#" class="logo"><i class="fas fa-book"></i>Bookup</a>
+        <p>Discover your next favorite book with Bookup. Fast shipping, secure checkout, and handpicked selections.</p>
+        <div class="social-icons">
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-linkedin-in"></a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
